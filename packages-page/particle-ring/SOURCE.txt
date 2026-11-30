@@ -1,0 +1,6 @@
+Mulhim Delta Particle Ring - copied UNCHANGED from Nouf's transfer package (Mulhim_Particle_Ring_Transfer_Package.zip, 27 Nov 2026):
+  particle-ring.js    <- vanilla/particle-ring.js
+  particle-ring.css   <- src/particle-ring/particle-ring.css
+  genetic-stages.css  <- adaptation/genetic-testing/genetic-stages.css
+Do not edit these files. The page-side adaptation (content, --nav-h, neighbour background, dark-mode mapping, Lab wiring) lives in
+Mulhim_Questionnaire-27.html (search "PARTICLE RING").

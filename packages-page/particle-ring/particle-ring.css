@@ -1,0 +1,142 @@
+/*
+ * Mulhim Delta · Particle Ring (Concept W · Why Mulhim · Option A) — portable stylesheet.
+ *
+ * These are the ORIGINAL rules from mulhim-v2 components/concepts/unified/w.css (the "why Mulhim" block, the tablet
+ * tier, the v8 refinements and the design tokens they use), unchanged in value. Only two things differ:
+ *   1. the root class is .mring instead of the homepage's .w (so nothing collides with an existing site), and
+ *   2. the headline font is wired here (in the homepage it comes from the brand layer).
+ * Class names (w-why-*, w-ring-*) are kept identical to the original so code can be compared line by line.
+ *
+ * Fonts: Anton (Latin display) and IBM Plex Sans Arabic 400–700 (Arabic display and all body text). Load them once on
+ * the page, e.g. Google Fonts:
+ *   https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap
+ */
+.mring {
+  --teal: #1c5966;
+  --night: #091413;
+  --sky: #a3ccda;
+  --sky-rgb: 163 204 218;
+  --teal-rgb: 28 89 102;
+  --night-rgb: 9 20 19;
+  --w-page: color-mix(in oklab, #a3ccda 7%, #ffffff);
+  --w-surface: color-mix(in oklab, #a3ccda 17%, #ffffff);
+  --w-card: #ffffff;
+  --w-ink: #091413;
+  /* section heading colour — APPROVED (meeting 26 Nov 2026): option B, #1c5966 (dark #e8f1ef) for every section
+     heading except the homepage hero */
+  --w-head: #1c5966;
+  --w-ink-2: color-mix(in oklab, #091413 64%, #a3ccda);
+  --w-line: color-mix(in oklab, #1c5966 15%, transparent);
+  --w-accent: #1c5966;
+  --w-btn: #1c5966;
+  --w-on-btn: #ffffff;
+  /* the height of YOUR fixed navbar (the homepage uses 72 px on phones, 84 px from 1024 px) */
+  --nav-h: 72px;
+  --e: cubic-bezier(.16, 1, .3, 1);
+  --font-display: "Anton", Impact, sans-serif;
+  --font-text: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  position: relative;
+  font-family: var(--font-text);
+  color: var(--w-ink);
+}
+@media (min-width: 1024px) { .mring { --nav-h: 84px; } }
+/* dark mode: put .dark on <html> (or any ancestor), as the homepage does with next-themes */
+.dark .mring {
+  --w-page: color-mix(in oklab, #091413 94%, #1c5966);
+  --w-surface: color-mix(in oklab, #091413 84%, #1c5966);
+  --w-card: color-mix(in oklab, #091413 88%, #1c5966);
+  --w-ink: color-mix(in oklab, #a3ccda 12%, #ffffff);
+  --w-head: #e8f1ef;
+  --w-ink-2: color-mix(in oklab, #a3ccda 74%, #091413);
+  --w-line: rgb(var(--sky-rgb) / 0.13);
+  --w-accent: #a3ccda;
+  --w-btn: #a3ccda;
+  --w-on-btn: #091413;
+}
+.mring *, .mring *::before, .mring *::after { box-sizing: border-box; }
+.mring button { font: inherit; border: 0; cursor: pointer; }
+.mring p, .mring h2 { margin: 0; }
+
+/* ---------- shared pieces (w.css "shared pieces") ---------- */
+.mring .w-wrap { margin-inline: auto; max-width: 1280px; padding-inline: 20px; }
+@media (min-width: 640px) { .mring .w-wrap { padding-inline: 32px; } }
+@media (min-width: 1024px) { .mring .w-wrap { padding-inline: 40px; } }
+/* the section heading (one system for every homepage section) */
+.mring .w-display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.004em; font-size: clamp(2.5rem, 5vw, 4.4rem); color: var(--w-head); }
+.mring .w-display:not(:lang(ar)) { text-transform: uppercase; line-height: 0.95; }
+.mring .w-display:lang(ar) { font-family: var(--font-text); font-weight: 700; letter-spacing: 0; font-size: clamp(2.1rem, 3.8vw, 3.4rem); line-height: 1.25; }
+
+/* ---------- the section and its scroll stretch (w.css "4 · why Mulhim") ---------- */
+.mring .w-why { position: relative; background: var(--w-surface); scroll-margin-top: var(--nav-h); }
+.mring .w-why::before, .mring .w-why::after { content: ""; position: absolute; inset-inline: 0; height: 5rem; pointer-events: none; z-index: 1; }
+.mring .w-why::before { top: 0; background: linear-gradient(var(--w-page), transparent); }
+.mring .w-why::after { bottom: 0; background: linear-gradient(transparent, var(--w-page)); }
+.mring .w-why-frame { position: relative; z-index: 2; padding: 5rem 0 4.5rem; }
+/* desktop scroll mode: n items → 100svh + (n − 1) × 33svh of scrolling; the frame is sticky for that stretch */
+.mring .w-why[data-mode="scroll"] .w-why-track { height: calc(100svh + (var(--n) - 1) * 33svh); }
+/* before hydration: reserve the scroll stretch on screens that will use it, so anchor jumps past the section land true */
+@media (min-width: 1200px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) { .mring .w-why[data-pending] .w-why-track { height: calc(100svh + (var(--n) - 1) * 33svh); } }
+.mring .w-why[data-mode="scroll"] .w-why-frame { position: sticky; top: 0; display: flex; height: 100svh; align-items: center; padding: var(--nav-h) 0 1rem; }
+.mring .w-why[data-mode="scroll"] .w-why-frame > .w-wrap { width: 100%; }
+.mring .w-why .w-wrap { position: relative; }
+.mring .w-why-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.mring .w-why-grid > * { min-width: 0; }
+.mring .w-why[data-mode="scroll"] .w-why-grid { gap: 0.5rem; }
+
+/* ---------- the ring (desktop ≥ 1200 × 700) ---------- */
+/* --R: the ring radius — min(15rem, what fits one screen below the navbar, 18.5vw) */
+.mring .w-ring { --R: min(15rem, calc((100svh - var(--nav-h) - 9.5rem) / 2 - 1.8rem), 18.5vw); position: relative; width: calc(var(--R) * 2 + 11.5rem); height: calc(var(--R) * 2 + 3.6rem); margin-inline: auto; }
+/* the dotted ring is the still frame (reduced motion); the particles move on the same two orbits */
+.mring .w-ring-dots { position: absolute; left: 50%; top: 50%; width: calc(var(--R) * 2 + 8px); height: calc(var(--R) * 2 + 8px); translate: -50% -50%; overflow: visible; }
+.mring .w-ring-dots circle { fill: none; stroke: var(--w-accent); stroke-linecap: round; stroke-dasharray: 0.1 3.9; }
+.mring .w-ring-dots circle:first-child { stroke-width: 1.2; opacity: 0.22; }
+.mring .w-ring-dots circle:last-child { stroke-width: 0.8; opacity: 0.14; stroke-dasharray: 0.1 5.9; }
+/* the outer particle band runs exactly through the selectors (radius R); the particle colour is this element's color */
+.mring .w-ring-orbit { position: absolute; left: 50%; top: 50%; width: calc(var(--R) * 2 + 8px); height: calc(var(--R) * 2 + 8px); translate: -50% -50%; pointer-events: none; color: var(--w-accent); }
+.mring .w-ring-orbit canvas { display: block; width: 100%; height: 100%; }
+.mring .w-ring-center { position: absolute; left: 50%; top: 50%; width: min(calc(var(--R) * 2 - 11rem), 21rem); translate: -50% -50%; text-align: center; }
+/* the whole ring turns so the active selector sits at the top */
+.mring .w-ring-rot { position: absolute; inset: 0; transform: rotate(var(--rot)); transition: transform 0.95s var(--e); }
+.mring .w-ring-pos { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateY(calc(-1 * var(--R))) rotate(calc(-1 * var(--a))); }
+.mring .w-ring-pill {
+  position: absolute; left: 0; top: 0; width: max-content; max-width: 12rem; min-height: 2.75rem; padding: 0.55rem 1.05rem; border-radius: 999px;
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--rot))) scale(0.94);
+  font-size: 0.88rem; font-weight: 600; line-height: 1.25; text-align: center; text-wrap: balance;
+  background: var(--w-card); color: var(--w-ink-2); box-shadow: inset 0 0 0 1px var(--w-line);
+  transition: transform 0.95s var(--e), background-color 0.45s, color 0.45s, box-shadow 0.45s;
+}
+.mring .w-ring-pill:hover { color: var(--w-ink); }
+.mring .w-ring-pill[data-on="true"] { transform: translate(-50%, -50%) rotate(calc(-1 * var(--rot))) scale(1.06); background: var(--w-btn); color: var(--w-on-btn); box-shadow: 0 16px 34px -16px rgb(var(--teal-rgb) / 0.75); }
+.mring .w-ring-pill:focus-visible, .mring .w-why-card:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 3px; }
+.mring .w-why-answer { margin-top: 0.55rem; font-size: clamp(1.02rem, 1.25vw, 1.2rem); font-weight: 500; line-height: 1.55; color: var(--w-ink); text-wrap: pretty; }
+.mring .w-ring .w-why-answer { font-size: clamp(1rem, 1.15vw, 1.15rem); }
+/* Arabic body text: the site-wide rule (:is(p, li):lang(ar) { line-height: 1.8 }) also applies to the explanation */
+.mring .w-why-answer:lang(ar) { line-height: 1.8; }
+
+/* ---------- phones and tablets: a smaller ring holding the explanation, the titles beneath ---------- */
+.mring .w-why-strip { display: flex; gap: 0.7rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0.4rem calc(50% - 8rem) 0.6rem; margin-inline: -20px; }
+@media (min-width: 640px) { .mring .w-why-strip { margin-inline: -32px; } }
+.mring .w-why-strip::-webkit-scrollbar { display: none; }
+.mring .w-why-card { flex: none; width: 15rem; min-height: 3.6rem; display: flex; flex-direction: column; justify-content: center; gap: 0.8rem; padding: 1rem 1.1rem; border-radius: 1.2rem; text-align: start; scroll-snap-align: center; font-weight: 600; line-height: 1.3; background: var(--w-card); color: var(--w-ink-2); box-shadow: inset 0 0 0 1px var(--w-line); transition: background-color 0.4s, color 0.4s, transform 0.5s var(--e); transform: scale(0.95); }
+.mring .w-why-card[data-on="true"] { transform: none; background: var(--w-btn); color: var(--w-on-btn); }
+.mring .w-why-orb { position: relative; margin: 0.5rem auto 1rem; width: min(88vw, 23rem); aspect-ratio: 1; color: var(--w-accent); }
+.mring .w-why-orb .w-ring-dots { --R: calc(min(88vw, 23rem) / 2 - 4px); }
+.mring .w-why-orb-canvas { position: absolute; inset: 0; }
+.mring .w-why-orb-canvas canvas { display: block; width: 100%; height: 100%; }
+.mring .w-why-orb-in { position: absolute; left: 50%; top: 50%; width: 64%; translate: -50% -50%; text-align: center; }
+.mring .w-why-orb-in .w-why-answer { font-size: clamp(0.9rem, 3.6vw, 1.02rem); }
+.mring .w-why[data-mode="static"] .w-why-frame { padding-bottom: 3rem; }
+/* tablets: a ring at tablet scale and every item at once (three over two for five items; one row from 900 px) */
+@media (min-width: 600px) {
+  .mring .w-why-orb { width: min(64vw, 30rem); }
+  .mring .w-why-orb .w-ring-dots { --R: calc(min(64vw, 30rem) / 2 - 4px); }
+  .mring .w-why-orb-in .w-why-answer { font-size: clamp(1.02rem, 2.1vw, 1.2rem); }
+  .mring .w-why-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; overflow: visible; margin: 0 auto; padding: 0.4rem 0 0; max-width: 46rem; }
+  .mring .w-why-card { width: calc((100% - 1.4rem) / 3); transform: none; text-align: center; align-items: center; }
+}
+@media (min-width: 900px) { .mring .w-why-strip { max-width: none; flex-wrap: nowrap; } .mring .w-why-card { width: auto; flex: 1 1 0; min-width: 0; } }
+
+/* ---------- reduced motion: everything in place, nothing loops (w.css, last block) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .mring *, .mring *::before, .mring *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}

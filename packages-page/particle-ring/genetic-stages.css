@@ -1,0 +1,21 @@
+/*
+ * ADAPTATION — Genetic Testing · three stages. Load AFTER src/particle-ring/particle-ring.css.
+ * Only overrides; the original file stays untouched.
+ */
+
+/* 1 · Seamless continuation: the section fades in from, and out into, the page colour (--w-page). Set it to the
+      background of the sections directly above and below on the Genetic Testing page, so there is no visible seam. */
+.gene-stages .mring { --w-page: var(--gene-page-bg, color-mix(in oklab, #a3ccda 7%, #ffffff)); }
+.dark .gene-stages .mring { --w-page: var(--gene-page-bg-dark, color-mix(in oklab, #091413 94%, #1c5966)); }
+
+/* 2 · Three short stage titles: the selectors can be a little wider than the five-item ring's (still one or two lines). */
+.gene-stages .w-ring-pill { max-width: 13rem; }
+
+/* 3 · Tablets (≥ 600 px): the original lays five cards out three-over-two; three cards sit in one row instead. */
+@media (min-width: 600px) {
+  .gene-stages .w-why-strip { flex-wrap: nowrap; }
+  .gene-stages .w-why-card { width: auto; flex: 1 1 0; min-width: 0; }
+}
+
+/* 4 · If the page has its OWN fixed navbar of a different height, set it here (the ring sizes itself to fit one screen
+      below it): e.g. .gene-stages .mring { --nav-h: 64px; } */
